@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Radar — Buscador de Perfis & Repositórios</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Dev Radar</h1>
+    <p>Pesquise perfis e repositórios reais com a API pública do GitHub</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Ex.: javascript, python, GimaraesNilma..."
+        autocomplete="off"
+      />
+
+      <select id="typeSelect" aria-label="Tipo de pesquisa">
+        <option value="users">Desenvolvedores</option>
+        <option value="repositories">Repositórios</option>
+      </select>
+
+      <input
+        type="text"
+        id="languageInput"
+        placeholder="Linguagem (ex.: js, python)"
+        aria-label="Filtrar por linguagem"
+        hidden
+      />
+
+      <select id="sortSelect" aria-label="Ordenação">
+        <option value="best-match">Ordenar: Melhor correspondência</option>
+        <option value="stars">Ordenar: Mais estrelas (repos)</option>
+        <option value="updated">Ordenar: Atualizados recentemente</option>
+      </select>
+
+      <button id="favoritesToggle" class="btn-secondary" type="button">
+        Favoritos (<span id="favCount">0</span>)
+      </button>
+    </section>
+
+    <section id="recentContainer" class="recent-searches" hidden>
+      <span class="recent-label">Recentes:</span>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+
+    <section id="exportBar" class="export-bar" hidden>
+      <button id="exportJsonBtn" class="btn-secondary btn-small" type="button">Exportar JSON</button>
+      <button id="exportCsvBtn" class="btn-secondary btn-small" type="button">Exportar CSV</button>
+    </section>
+
+    <div id="statusMessage" class="status-message" role="status"></div>
+
+    <section id="resultsGrid" class="grid"></section>
+
+    <nav id="paginationBar" class="pagination" aria-label="Paginação de resultados" hidden>
+      <button id="prevPageBtn" class="btn-secondary" type="button">← Anterior</button>
+      <span id="pageIndicator" class="page-indicator">Página 1</span>
+      <button id="nextPageBtn" class="btn-secondary" type="button">Próxima →</button>
+    </nav>
+  </main>
+
+  <div id="detailModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Fechar modal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
